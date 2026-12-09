@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Herramienta interactiva de Seguridad y Salud en el Trabajo (SST) para CiberShield Andina Ltda. — Matriz GTC 45, Pausas Activas, Temporizador 20-20-20, Galería Antes/Después, Glosario, Puesto Ideal y Checklist QA." />
+  <title>CiberShield Andina Ltda. · Portal SST para Equipos TI</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 L56 14 v18 c0 15 -10 26 -24 30 C18 58 8 47 8 32 V14 z' fill='%230b1b2b' stroke='%2310b981' stroke-width='4'/%3E%3Cpath d='M22 33 l7 7 l14 -15' fill='none' stroke='%2334d399' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <!-- Encabezado corporativo -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 4L56 14V31C56 45.5 45.8 56.2 32 60C18.2 56.2 8 45.5 8 31V14L32 4Z" fill="#0d2238" stroke="#10b981" stroke-width="3.5" />
+            <path d="M32 12L48 18.8V30.5C48 40.6 41 48.2 32 51.3C23 48.2 16 40.6 16 30.5V18.8L32 12Z" fill="#071422" stroke="#1e3a5f" stroke-width="1.5" />
+            <path d="M23 32.5L29 38.5L41.5 25" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>CiberShield Andina Ltda.</h1>
+          <p class="brand-subtitle">Portal de Seguridad y Salud en el Trabajo (SG-SST) · Ibagué, Tolima</p>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div class="company-pills" aria-label="Contexto operativo">
+          <span class="pill">~30 colaboradores</span>
+          <span class="pill">SOC 24/7 presencial</span>
+          <span class="pill">Teletrabajo 2–3 días/sem</span>
+        </div>
+        <button type="button" id="mini-timer-badge" class="mini-timer" title="Ir al Temporizador de Fatiga 20-20-20" aria-label="Estado del temporizador de fatiga visual">
+          <span class="mini-dot" aria-hidden="true"></span>
+          <span id="mini-timer-text">20-20-20: En pausa</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navegación sticky por módulos -->
+  <nav class="main-nav" aria-label="Módulos SST">
+    <div class="container nav-container">
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-tabs">
+        <span>Menú de módulos</span>
+        <span class="nav-toggle-icon" aria-hidden="true">☰</span>
+      </button>
+      <div id="nav-tabs" class="nav-tabs" role="tablist" aria-label="Secciones de la aplicación">
+        <button type="button" class="nav-tab is-active" role="tab" id="tab-matriz" aria-selected="true" aria-controls="panel-matriz" data-target="matriz">
+          1. Matriz GTC 45
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-pausas" aria-selected="false" aria-controls="panel-pausas" data-target="pausas">
+          2. Pausas Activas
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-temporizador" aria-selected="false" aria-controls="panel-temporizador" data-target="temporizador">
+          3. Temporizador 20-20-20
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-galeria" aria-selected="false" aria-controls="panel-galeria" data-target="galeria">
+          4. Galería Antes/Después
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-glosario" aria-selected="false" aria-controls="panel-glosario" data-target="glosario">
+          5. Glosario SST
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-puesto" aria-selected="false" aria-controls="panel-puesto" data-target="puesto">
+          6. Puesto Ideal
+        </button>
+        <button type="button" class="nav-tab" role="tab" id="tab-qa" aria-selected="false" aria-controls="panel-qa" data-target="qa">
+          7. Checklist QA
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido principal SPA -->
+  <main id="main-content" class="container main-content">
+    <!-- Banner de contexto -->
+    <section class="context-banner no-print" aria-label="Resumen operativo de CiberShield Andina Ltda.">
+      <div class="context-grid">
+        <div>
+          <h2>Gestión preventiva para equipos de ciberseguridad y desarrollo</h2>
+          <p>
+            Herramienta diseñada para los 30 integrantes de <strong>CiberShield Andina Ltda.</strong> en Ibagué:
+            analistas del <strong>SOC 24/7</strong>, laboratorio de pruebas con servidores/racks, desarrolladores,
+            auditores en teletrabajo parcial, soporte técnico y administración. Prioriza riesgos
+            <strong>psicosociales, biomecánicos, visuales y eléctricos</strong>.
+          </p>
+        </div>
+        <div class="context-kpis">
+          <div class="kpi-box">
+            <span class="kpi-val">15</span>
+            <span class="kpi-lbl">Peligros GTC 45</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-val">20</span>
+            <span class="kpi-lbl">Casos Antes/Después</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-val">30</span>
+            <span class="kpi-lbl">Términos SST</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MÓDULO 1: MATRIZ DE PELIGROS INTERACTIVA (GTC 45)
+         ========================================================= -->
+    <section id="panel-matriz" class="module-panel is-active" role="tabpanel" aria-labelledby="tab-matriz">
+      <div class="module-header">
+        <div>
+          <h2>Matriz de Peligros Interactiva (GTC 45)</h2>
+          <p>Identificación de peligros, efectos posibles, valoración del nivel de riesgo (I a IV) y jerarquía de controles en CiberShield Andina Ltda.</p>
+        </div>
+        <div class="level-legend" aria-label="Convención de niveles de riesgo">
+          <span class="badge-risk risk-I">I · Crítico</span>
+          <span class="badge-risk risk-II">II · Alto</span>
+          <span class="badge-risk risk-III">III · Medio</span>
+          <span class="badge-risk risk-IV">IV · Aceptable</span>
+        </div>
+      </div>
+
+      <div class="card filters-card">
+        <div class="filters-grid">
+          <div class="field">
+            <label for="matriz-search">Buscar peligro, área o control</label>
+            <input type="search" id="matriz-search" placeholder="Ej. cableado, SOC, LOTO, túnel carpiano..." />
+          </div>
+          <div class="field">
+            <label for="matriz-nivel">Nivel de riesgo</label>
+            <select id="matriz-nivel">
+              <option value="">Todos los niveles</option>
+              <option value="I">Nivel I (Crítico - Rojo)</option>
+              <option value="II">Nivel II (Alto - Naranja)</option>
+              <option value="III">Nivel III (Medio - Amarillo)</option>
+              <option value="IV">Nivel IV (Aceptable - Verde)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="matriz-area">Área</label>
+            <select id="matriz-area">
+              <option value="">Todas las áreas</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="matriz-clasificacion">Clasificación GTC 45</label>
+            <select id="matriz-clasificacion">
+              <option value="">Todas las clasificaciones</option>
+            </select>
+          </div>
+        </div>
+        <div class="filters-footer">
+          <p id="matriz-count" class="results-count" aria-live="polite">Cargando matriz...</p>
+          <button type="button" id="matriz-clear" class="btn btn-secondary">Limpiar filtros</button>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Área</th>
+                <th scope="col">Peligro</th>
+                <th scope="col">Clasificación GTC 45</th>
+                <th scope="col">Efecto posible</th>
+                <th scope="col">Nivel</th>
+                <th scope="col">Controles (Jerarquía GTC 45)</th>
+              </tr>
+            </thead>
+            <tbody id="matriz-tbody">
+              <tr><td colspan="6" class="empty-state">Cargando peligros...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MÓDULO 2: PAUSAS ACTIVAS GUIADAS
+         ========================================================= -->
+    <section id="panel-pausas" class="module-panel" role="tabpanel" aria-labelledby="tab-pausas" hidden>
+      <div class="module-header">
+        <div>
+          <h2>Pausas Activas Guiadas</h2>
+          <p>Rutinas breves para desarrolladores, auditores remotos y analistas del SOC. Selecciona un grupo muscular o sensorial y sigue el temporizador.</p>
+        </div>
+      </div>
+
+      <div class="pausas-groups" role="group" aria-label="Grupos de pausas activas">
+        <button type="button" class="group-btn is-active" data-grupo="manos">Manos y muñecas</button>
+        <button type="button" class="group-btn" data-grupo="espalda">Tronco y espalda</button>
+        <button type="button" class="group-btn" data-grupo="vista">Vista</button>
+      </div>
+
+      <div class="pausas-layout">
+        <div class="card pausa-player">
+          <div class="pausa-top">
+            <span id="pausa-grupo-badge" class="tag-accent">Manos y muñecas</span>
+            <span id="pausa-step-indicator" class="mono-muted">Ejercicio 1 de 3</span>
+          </div>
+
+          <h3 id="pausa-nombre" class="pausa-title">Cargando rutina...</h3>
+          <p id="pausa-beneficio" class="pausa-benefit"></p>
+
+          <div class="timer-display-wrap">
+            <div id="pausa-countdown" class="timer-digits" aria-live="polite">00:30</div>
+            <div class="progress-track" aria-label="Progreso del ejercicio">
+              <div id="pausa-progress-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <p id="pausa-routine-progress" class="progress-caption">Progreso de la rutina: 0%</p>
+          </div>
+
+          <ol id="pausa-pasos" class="steps-list"></ol>
+
+          <div class="player-controls">
+            <button type="button" id="pausa-start" class="btn btn-primary">Iniciar</button>
+            <button type="button" id="pausa-pause" class="btn btn-secondary" disabled>Pausar</button>
+            <button type="button" id="pausa-next" class="btn btn-outline">Siguiente ejercicio</button>
+            <button type="button" id="pausa-reset" class="btn btn-ghost">Reiniciar rutina</button>
+          </div>
+          <p id="pausa-status" class="status-msg" aria-live="polite"></p>
+        </div>
+
+        <aside class="card pausa-queue-card">
+          <h3>Ejercicios del grupo</h3>
+          <ul id="pausa-list" class="pausa-queue"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MÓDULO 3: TEMPORIZADOR DE FATIGA PARA PROGRAMADORES
+         ========================================================= -->
+    <section id="panel-temporizador" class="module-panel" role="tabpanel" aria-labelledby="tab-temporizador" hidden>
+      <div class="module-header">
+        <div>
+          <h2>Temporizador de Fatiga para Programadores</h2>
+          <p>Combina la <strong>regla visual 20-20-20</strong> (cada 20 min, mirar a 6 metros por 20 s) con un <strong>descanso activo configurable</strong>.</p>
+        </div>
+      </div>
+
+      <div id="fatigue-alert-banner" class="alert-banner" role="alert" hidden>
+        <div class="alert-banner-content">
+          <strong id="fatigue-alert-title">¡Momento de descanso!</strong>
+          <p id="fatigue-alert-body">Aparta la vista de las pantallas.</p>
+        </div>
+        <button type="button" id="fatigue-alert-dismiss" class="btn btn-primary btn-sm">Entendido</button>
+      </div>
+
+      <div class="timer-grid">
+        <!-- Tarjeta Regla 20-20-20 -->
+        <article class="card timer-card">
+          <div class="timer-card-head">
+            <h3>Regla Visual 20-20-20</h3>
+            <span id="eye-phase-badge" class="tag-accent">Trabajo en pantalla</span>
+          </div>
+          <p class="muted">Cada 20 minutos de código o monitoreo SIEM, enfoca un punto a 6 metros durante 20 segundos.</p>
+          <div id="eye-display" class="timer-digits" aria-live="polite">20:00</div>
+          <div class="progress-track">
+            <div id="eye-progress" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="eye-start" class="btn btn-primary">Iniciar</button>
+            <button type="button" id="eye-pause" class="btn btn-secondary" disabled>Pausar</button>
+            <button type="button" id="eye-reset" class="btn btn-outline">Reiniciar</button>
+          </div>
+        </article>
+
+        <!-- Tarjeta Descanso Activo -->
+        <article class="card timer-card">
+          <div class="timer-card-head">
+            <h3>Descanso Activo de Jornada</h3>
+            <span id="break-phase-badge" class="tag-accent">En actividad</span>
+          </div>
+          <p class="muted">Pausa programada para estiramiento osteomuscular y recuperación cognitiva.</p>
+          <div id="break-display" class="timer-digits" aria-live="polite">02:00:00</div>
+          <div class="progress-track">
+            <div id="break-progress" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="break-start" class="btn btn-primary">Iniciar</button>
+            <button type="button" id="break-pause" class="btn btn-secondary" disabled>Pausar</button>
+            <button type="button" id="break-reset" class="btn btn-outline">Reiniciar</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Configuración guardada en localStorage -->
+      <section class="card config-card" aria-label="Configuración del temporizador">
+        <h3>Configuración de alertas y descansos</h3>
+        <form id="timer-config-form" class="config-form">
+          <div class="field">
+            <label for="cfg-break-interval">Frecuencia de descanso activo (minutos)</label>
+            <input type="number" id="cfg-break-interval" min="15" max="240" step="5" value="120" />
+          </div>
+          <div class="field">
+            <label for="cfg-break-duration">Duración del descanso activo (minutos)</label>
+            <input type="number" id="cfg-break-duration" min="1" max="30" step="1" value="10" />
+          </div>
+          <div class="field">
+            <label for="cfg-eye-interval">Ciclo 20-20-20 (minutos)</label>
+            <input type="number" id="cfg-eye-interval" min="1" max="60" step="1" value="20" />
+          </div>
+          <div class="field checkbox-field">
+            <label class="checkbox-label">
+              <input type="checkbox" id="cfg-sound" checked />
+              <span>Alerta sonora suave (Web Audio)</span>
+            </label>
+          </div>
+          <div class="field notification-field">
+            <button type="button" id="cfg-notify-btn" class="btn btn-outline">Activar notificaciones del navegador</button>
+            <span id="cfg-notify-status" class="muted small-note">Estado: sin verificar</span>
+          </div>
+          <div class="field save-field">
+            <button type="submit" class="btn btn-primary">Guardar configuración</button>
+          </div>
+        </form>
+        <p id="cfg-saved-msg" class="status-msg" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         MÓDULO 4: GALERÍA INTERACTIVA DE 20 PELIGROS ANTES/DESPUÉS
+         ========================================================= -->
+    <section id="panel-galeria" class="module-panel" role="tabpanel" aria-labelledby="tab-galeria" hidden>
+      <div class="module-header">
+        <div>
+          <h2>Galería Interactiva: 20 Peligros Antes / Después</h2>
+          <p>Desliza el comparador en cada tarjeta o abre la vista ampliada (lightbox) con navegación por teclado para evidenciar la mejora aplicada.</p>
+        </div>
+      </div>
+
+      <div class="card filters-card">
+        <div class="filters-grid filters-grid-3">
+          <div class="field">
+            <label for="galeria-area">Filtrar por área</label>
+            <select id="galeria-area">
+              <option value="">Todas las áreas</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="galeria-clasificacion">Filtrar por clasificación GTC 45</label>
+            <select id="galeria-clasificacion">
+              <option value="">Todas las clasificaciones</option>
+            </select>
+          </div>
+          <div class="field filters-actions-end">
+            <button type="button" id="galeria-clear" class="btn btn-secondary">Limpiar filtros</button>
+          </div>
+        </div>
+        <p id="galeria-count" class="results-count" aria-live="polite">Cargando galería...</p>
+      </div>
+
+      <div id="galeria-grid" class="galeria-grid"></div>
+    </section>
+
+    <!-- =========================================================
+         MÓDULO 5: BUSCADOR EN VIVO DEL GLOSARIO (30 TÉRMINOS)
+         ========================================================= -->
+    <section id="panel-glosario" class="module-panel" role="tabpanel" aria-labelledby="tab-glosario" hidden>
+      <div class="module-header">
+        <div>
+          <h2>Buscador en Vivo del Glosario SST</h2>
+          <p>Consulta los 30 conceptos clave de Seguridad y Salud en el Trabajo contextualizados en CiberShield Andina Ltda. Ignora tildes y mayúsculas.</p>
+        </div>
+      </div>
+
+      <div class="card filters-card">
+        <div class="glosario-search-row">
+          <div class="field grow">
+            <label for="glosario-search">Buscar término, definición o ejemplo</label>
+            <input type="search" id="glosario-search" placeholder="Escribe para filtrar en vivo (ej. riesgo, LOTO, SOC, burnout, GTC 45)..." autocomplete="off" />
+          </div>
+          <button type="button" id="glosario-clear" class="btn btn-secondary">Limpiar</button>
+        </div>
+        <p id="glosario-count" class="results-count" aria-live="polite">Mostrando 30 de 30 términos</p>
+      </div>
+
+      <div id="glosario-list" class="glosario-grid"></div>
+      <div id="glosario-empty" class="card empty-card" hidden>
+        <p>No se encontraron términos que coincidan con tu búsqueda. Prueba con otra palabra clave como <strong>peligro</strong>, <strong>SOC</strong>, <strong>LOTO</strong> o <strong>teletrabajo</strong>.</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MÓDULO 6: PUESTO DE TRABAJO IDEAL PARA UN DESARROLLADOR
+         ========================================================= -->
+    <section id="panel-puesto" class="module-panel" role="tabpanel" aria-labelledby="tab-puesto" hidden>
+      <div class="module-header">
+        <div>
+          <h2>Puesto de Trabajo Ideal para un Desarrollador</h2>
+          <p>Pasa el cursor o selecciona cada punto interactivo del diagrama para revisar los estándares ergonómicos, lumínicos y eléctricos recomendados.</p>
+        </div>
+      </div>
+
+      <div class="puesto-layout">
+        <div class="card diagram-card">
+          <div class="diagram-wrapper">
+            <svg viewBox="0 0 760 470" class="workstation-svg" role="img" aria-label="Diagrama ergonómico interactivo del puesto de trabajo de un desarrollador en CiberShield">
+              <defs>
+                <linearGradient id="deskGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#13293d" />
+                  <stop offset="100%" stop-color="#0b1826" />
+                </linearGradient>
+              </defs>
+              <!-- Fondo sala -->
+              <rect x="0" y="0" width="760" height="470" rx="14" fill="#08131f" />
+              <!-- Ventana lateral con luz controlada -->
+              <rect x="30" y="34" width="110" height="175" rx="6" fill="#0d253a" stroke="#1e4b6e" stroke-width="2" />
+              <line x1="30" y1="68" x2="140" y2="68" stroke="#1e4b6e" stroke-width="1.5" />
+              <line x1="30" y1="102" x2="140" y2="102" stroke="#1e4b6e" stroke-width="1.5" />
+              <line x1="30" y1="136" x2="140" y2="136" stroke="#1e4b6e" stroke-width="1.5" />
+              <line x1="30" y1="170" x2="140" y2="170" stroke="#1e4b6e" stroke-width="1.5" />
+              <text x="85" y="226" fill="#94a3b8" font-size="11" text-anchor="middle">Luz lateral (300–500 lux)</text>
+
+              <!-- Luminaria superior -->
+              <rect x="310" y="18" width="210" height="14" rx="7" fill="#16354d" stroke="#34d399" stroke-width="1.5" />
+              <path d="M330 32 L290 120 L540 120 L500 32 Z" fill="rgba(52,211,153,0.06)" />
+
+              <!-- Piso -->
+              <line x1="24" y1="415" x2="736" y2="415" stroke="#1f3a52" stroke-width="3" />
+
+              <!-- Escritorio y canaleta -->
+              <rect x="340" y="255" width="320" height="16" rx="4" fill="#1e3a5f" stroke="#3b82f6" stroke-opacity="0.4" />
+              <rect x="625" y="271" width="16" height="144" fill="#14293d" />
+              <rect x="358" y="271" width="16" height="144" fill="#14293d" />
+              <!-- Canaleta bajo escritorio -->
+              <rect x="470" y="275" width="145" height="18" rx="4" fill="#0f293a" stroke="#10b981" stroke-width="1.5" />
+              <path d="M520 271 V284 M565 271 V284 M605 284 H645 V406 H690" fill="none" stroke="#34d399" stroke-width="2.5" stroke-dasharray="5 3" />
+              <rect x="682" y="392" width="36" height="22" rx="4" fill="#0d2238" stroke="#10b981" stroke-width="1.5" />
+              <text x="700" y="407" fill="#34d399" font-size="9" font-weight="700" text-anchor="middle">UPS</text>
+
+              <!-- Brazo y monitor -->
+              <rect x="575" y="195" width="12" height="60" fill="#334155" />
+              <rect x="548" y="247" width="60" height="8" rx="2" fill="#475569" />
+              <rect x="505" y="138" width="122" height="84" rx="6" fill="#0d2238" stroke="#38bdf8" stroke-width="2.5" />
+              <rect x="514" y="147" width="104" height="62" rx="3" fill="#071422" />
+              <line x1="524" y1="162" x2="578" y2="162" stroke="#10b981" stroke-width="3" stroke-linecap="round" />
+              <line x1="524" y1="174" x2="598" y2="174" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="524" y1="186" x2="564" y2="186" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- Línea de distancia visual 50-70 cm -->
+              <line x1="272" y1="145" x2="500" y2="145" stroke="#34d399" stroke-width="1.8" stroke-dasharray="6 4" />
+              <text x="386" y="137" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">50 – 70 cm (borde sup. a nivel ojos)</text>
+
+              <!-- Teclado y mouse ergonómicos -->
+              <rect x="385" y="246" width="66" height="8" rx="3" fill="#10b981" />
+              <rect x="462" y="243" width="24" height="11" rx="5" fill="#38bdf8" />
+
+              <!-- Silla ergonómica -->
+              <path d="M210 170 Q200 240 218 295" fill="none" stroke="#10b981" stroke-width="10" stroke-linecap="round" />
+              <!-- Cojín lumbar -->
+              <ellipse cx="223" cy="252" rx="10" ry="18" fill="#059669" />
+              <rect x="215" y="294" width="105" height="14" rx="6" fill="#1e3a5f" stroke="#10b981" stroke-width="1.5" />
+              <line x1="265" y1="308" x2="265" y2="395" stroke="#475569" stroke-width="8" />
+              <line x1="220" y1="402" x2="310" y2="402" stroke="#64748b" stroke-width="6" stroke-linecap="round" />
+              <circle cx="222" cy="409" r="5" fill="#94a3b8" />
+              <circle cx="308" cy="409" r="5" fill="#94a3b8" />
+
+              <!-- Silueta del desarrollador (ángulos ~90°) -->
+              <!-- Cabeza -->
+              <circle cx="256" cy="144" r="22" fill="#1e3a5f" stroke="#cbd5e1" stroke-width="2" />
+              <!-- Torso -->
+              <path d="M252 168 L244 282" stroke="#cbd5e1" stroke-width="20" stroke-linecap="round" />
+              <!-- Brazo y antebrazo (codo 90°) -->
+              <path d="M252 184 L256 244 L380 246" fill="none" stroke="#93c5fd" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Muslo y pierna (rodilla 90°) -->
+              <path d="M248 286 L340 286 L346 392" fill="none" stroke="#60a5fa" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Reposapiés y pie -->
+              <polygon points="334,414 388,414 388,396" fill="#0d2238" stroke="#10b981" stroke-width="1.5" />
+              <path d="M346 394 L382 396" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round" />
+
+              <!-- Arcos de 90° -->
+              <text x="272" y="232" fill="#fbbf24" font-size="11" font-weight="700">90°</text>
+              <text x="352" y="305" fill="#fbbf24" font-size="11" font-weight="700">90°</text>
+
+              <!-- Puntos interactivos (Hotspots) -->
+              <g class="hotspot-group" tabindex="0" role="button" data-hotspot="pantalla" aria-label="Punto 1: Pantalla y distancia visual">
+                <circle cx="566" cy="140" r="14" class="hotspot-ring" />
+                <text x="566" y="145" class="hotspot-num" text-anchor="middle">1</text>
+              </g>
+              <g class="hotspot-group" tabindex="0" role="button" data-hotspot="iluminacion" aria-label="Punto 2: Iluminación y control de reflejos">
+                <circle cx="85" cy="120" r="14" class="hotspot-ring" />
+                <text x="85" y="125" class="hotspot-num" text-anchor="middle">2</text>
+              </g>
+              <g class="hotspot-group" tabindex="0" role="button" data-hotspot="lumbar" aria-label="Punto 3: Soporte lumbar y silla ajustable">
+                <circle cx="212" cy="250" r="14" class="hotspot-ring" />
+                <text x="212" y="255" class="hotspot-num" text-anchor="middle">3</text>
+              </g>
+              <g class="hotspot-group" tabindex="0" role="button" data-hotspot="perifericos" aria-label="Punto 4: Codos a 90 grados y periféricos ergonómicos">
+                <circle cx="420" cy="245" r="14" class="hotspot-ring" />
+                <text x="420" y="250" class="hotspot-num" text-anchor="middle">4</text>
+              </g>
+              <g class="hotspot-group" tabindex="0" role="button" data-hotspot="pies" aria-label="Punto 5: Rodillas a 90 grados y apoyo de pies">
+                <circle cx="362" cy="396" r="14" class="hotspot-ring" />
+                <text x="362" y="401" class="hotspot-num" text-anchor="middle">5</text>
+              </g>
+              <g class="hotspot-group" tabindex="0" role="button" data-hotspot="cables" aria-label="Punto 6: Gestión de cables y protección eléctrica">
+                <circle cx="545" cy="284" r="14" class="hotspot-ring" />
+                <text x="545" y="289" class="hotspot-num" text-anchor="middle">6</text>
+              </g>
+            </svg>
+          </div>
+          <p class="small-note muted">Valores de referencia generales; verificar con el material de apoyo de la guía.</p>
+        </div>
+
+        <aside class="card hotspot-detail-card" aria-live="polite">
+          <span id="hotspot-tag" class="tag-accent">Punto 1 · Ergonomía visual</span>
+          <h3 id="hotspot-title">Pantalla y brazo de monitor</h3>
+          <p id="hotspot-desc"></p>
+          <ul id="hotspot-bullets" class="detail-bullets"></ul>
+          <div class="hotspot-quick-nav" aria-label="Seleccionar punto del diagrama">
+            <button type="button" class="hs-pill is-active" data-hotspot="pantalla">1. Pantalla</button>
+            <button type="button" class="hs-pill" data-hotspot="iluminacion">2. Iluminación</button>
+            <button type="button" class="hs-pill" data-hotspot="lumbar">3. Silla y lumbar</button>
+            <button type="button" class="hs-pill" data-hotspot="perifericos">4. Periféricos</button>
+            <button type="button" class="hs-pill" data-hotspot="pies">5. Rodillas y pies</button>
+            <button type="button" class="hs-pill" data-hotspot="cables">6. Cables y UPS</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Tabla resumen de especificaciones -->
+      <div class="card table-card">
+        <div class="card-section-title">
+          <h3>Tabla resumen de parámetros del puesto ideal</h3>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Componente</th>
+                <th scope="col">Especificación recomendada</th>
+                <th scope="col">Peligro que controla en CiberShield</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Medidas ergonómicas</strong></td>
+                <td>Pantalla a 50–70 cm; borde superior a la altura de los ojos o ligeramente por debajo; codos y rodillas cerca de 90°; pies apoyados y espalda con soporte lumbar.</td>
+                <td>Fatiga visual, cervicalgia, lumbalgia y trastornos circulatorios.</td>
+              </tr>
+              <tr>
+                <td><strong>Iluminación</strong></td>
+                <td>Aproximadamente 300 a 500 lux, entrada de luz natural lateral y superficie antirreflejo sin deslumbramiento directo.</td>
+                <td>Síndrome visual informático y cefalea en SOC, desarrollo y teletrabajo.</td>
+              </tr>
+              <tr>
+                <td><strong>Periféricos</strong></td>
+                <td>Soporte o brazo articulado de monitor, teclado y mouse ergonómicos externos (incluso en portátil) y silla ajustable con apoyabrazos.</td>
+                <td>Síndrome del túnel carpiano, tendinitis y flexión cervical en teletrabajo.</td>
+              </tr>
+              <tr>
+                <td><strong>Gestión de cables</strong></td>
+                <td>Canaletas bajo cubierta y en piso, organizadores tipo velcro y conexión a regleta certificada o UPS sin cascadas.</td>
+                <td>Tropiezos en pasillos/puestos y sobrecarga eléctrica en estaciones TI.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-footnote">Nota: Valores de referencia generales; verificar con el material de apoyo de la guía.</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MÓDULO 7: LISTA DE CHEQUEO QA DE ERGONOMÍA COGNITIVA Y PUESTO
+         ========================================================= -->
+    <section id="panel-qa" class="module-panel" role="tabpanel" aria-labelledby="tab-qa" hidden>
+      <div class="module-header">
+        <div>
+          <h2>Checklist QA de Ergonomía Cognitiva y Puesto de Trabajo</h2>
+          <p>Evaluación por fase del ciclo de desarrollo para equipos de CiberShield Andina Ltda. Avance guardado automáticamente en <code>localStorage</code>.</p>
+        </div>
+        <div class="qa-actions no-print">
+          <button type="button" id="qa-export" class="btn btn-primary">Exportar JSON</button>
+          <button type="button" id="qa-print" class="btn btn-outline">Imprimir reporte</button>
+          <button type="button" id="qa-reset" class="btn btn-secondary">Reiniciar checklist</button>
+        </div>
+      </div>
+
+      <div class="card qa-meta-card">
+        <div class="qa-meta-grid">
+          <div class="field">
+            <label for="qa-fase">Fase del ciclo de desarrollo</label>
+            <select id="qa-fase"></select>
+          </div>
+          <div class="field">
+            <label for="qa-responsable">Colaborador / Auditor (opcional)</label>
+            <input type="text" id="qa-responsable" placeholder="Ej. Analista SOC / Desarrollador backend" />
+          </div>
+          <div class="field">
+            <label for="qa-modalidad">Modalidad de puesto</label>
+            <select id="qa-modalidad">
+              <option value="Oficina Ibagué - Desarrollo">Oficina Ibagué - Desarrollo</option>
+              <option value="Oficina Ibagué - SOC 24/7">Oficina Ibagué - SOC 24/7</option>
+              <option value="Oficina Ibagué - Soporte / Lab">Oficina Ibagué - Soporte / Lab</option>
+              <option value="Teletrabajo parcial">Teletrabajo parcial</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tablero de semáforo y porcentajes -->
+      <div class="qa-summary-grid" aria-live="polite">
+        <div class="card qa-score-card qa-total-card">
+          <div class="traffic-light" id="qa-total-semaforo" aria-label="Semáforo de cumplimiento total">
+            <span class="light red" data-color="red"></span>
+            <span class="light yellow" data-color="yellow"></span>
+            <span class="light green" data-color="green"></span>
+          </div>
+          <div>
+            <span class="muted small-note">Cumplimiento Global</span>
+            <div id="qa-total-pct" class="qa-pct">0%</div>
+            <p id="qa-total-label" class="small-note">Sin ítems evaluados aún</p>
+          </div>
+        </div>
+        <div id="qa-blocks-summary" class="qa-blocks-mini"></div>
+      </div>
+
+      <div id="qa-blocks-container" class="qa-blocks-container"></div>
+    </section>
+  </main>
+
+  <!-- Lightbox de Galería Antes/Después -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="lightbox-backdrop" data-close-lb></div>
+    <div class="lightbox-dialog">
+      <header class="lightbox-header">
+        <div>
+          <span id="lb-meta" class="tag-accent"></span>
+          <h3 id="lb-title"></h3>
+        </div>
+        <button type="button" id="lb-close" class="btn btn-secondary btn-sm" aria-label="Cerrar ventana ampliada (Esc)">✕ Cerrar</button>
+      </header>
+
+      <div class="lightbox-body">
+        <div id="lb-compare" class="compare-box compare-box-lg">
+          <img id="lb-img-after" alt="" class="compare-img" />
+          <div id="lb-before-wrap" class="compare-before-wrap" style="clip-path: inset(0 50% 0 0)">
+            <img id="lb-img-before" alt="" class="compare-img" />
+          </div>
+          <div id="lb-divider" class="compare-divider" style="left: 50%">
+            <span class="compare-handle" aria-hidden="true">↔</span>
+          </div>
+          <span class="compare-label label-before">Antes</span>
+          <span class="compare-label label-after">Después</span>
+          <input type="range" id="lb-slider" class="compare-range" min="0" max="100" value="50" aria-label="Deslizador comparador antes y después en vista ampliada" />
+        </div>
+
+        <div class="lightbox-info">
+          <p><strong>Peligro identificado:</strong> <span id="lb-desc"></span></p>
+          <p><strong>Control aplicado:</strong> <span id="lb-control"></span></p>
+        </div>
+      </div>
+
+      <footer class="lightbox-footer">
+        <button type="button" id="lb-prev" class="btn btn-outline">← Anterior (←)</button>
+        <span id="lb-counter" class="mono-muted">1 / 20</span>
+        <button type="button" id="lb-next" class="btn btn-outline">Siguiente (→)</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Pie de página institucional -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>CiberShield Andina Ltda.</strong> · Sistema de Gestión de Seguridad y Salud en el Trabajo (SG-SST)</p>
+      <p>Justin Kalel Ortiz Suarez, Ficha 3458816, SENA - Análisis y Desarrollo de Software.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
